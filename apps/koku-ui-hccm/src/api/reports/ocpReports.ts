@@ -35,13 +35,18 @@ export interface GroupByProjectData extends Omit<OcpReportData, 'projects'> {
 
 export type GroupByPvcData = Omit<OcpReportData, 'persistentvolumeclaims'>;
 
-export type GroupByVmNameData = Omit<OcpReportData, 'vm_name'>;
+export interface GroupByPodData extends Omit<OcpReportData, 'pods'> {
+  project: string;
+}
+
+export type GroupByVmNameData = Omit<OcpReportData, 'vm_names'>;
 
 export interface OcpReportData extends ReportData {
   cluster_alias?: string;
   clusters?: GroupByClusterData[];
   gpu_names?: GroupByGpuData[];
   nodes?: GroupByNodeData[];
+  pods?: GroupByPodData[];
   persistentvolumeclaims?: GroupByPvcData[];
   projects?: GroupByProjectData[];
   vm_names?: GroupByVmNameData[];
@@ -70,6 +75,7 @@ export const ReportTypePaths: Partial<Record<ReportType, string>> = {
   [ReportType.gpu]: 'reports/openshift/gpu/',
   [ReportType.memory]: 'reports/openshift/memory/',
   [ReportType.network]: 'reports/openshift/network/',
+  [ReportType.podCosts]: 'reports/openshift/pod-costs/',
   [ReportType.volume]: 'reports/openshift/volumes/',
   [ReportType.virtualization]: 'reports/openshift/resources/virtual-machines/',
 };

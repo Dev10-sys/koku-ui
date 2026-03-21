@@ -3057,6 +3057,46 @@ export default defineMessages({
     description: 'OpenShift details',
     id: 'ocpDetailsTitle',
   },
+  ocpPodCostsTitle: {
+    defaultMessage: 'OpenShift pod costs',
+    description: 'OpenShift pod costs',
+    id: 'ocpPodCostsTitle',
+  },
+  ocpPodCostsPod: {
+    defaultMessage: 'Pod',
+    description: 'Pod',
+    id: 'ocpPodCostsPod',
+  },
+  ocpPodCostsProject: {
+    defaultMessage: 'Project',
+    description: 'Project',
+    id: 'ocpPodCostsProject',
+  },
+  ocpPodCostsCluster: {
+    defaultMessage: 'Cluster',
+    description: 'Cluster',
+    id: 'ocpPodCostsCluster',
+  },
+  ocpPodCostsCpuUsage: {
+    defaultMessage: 'CPU usage',
+    description: 'CPU usage',
+    id: 'ocpPodCostsCpuUsage',
+  },
+  ocpPodCostsMemoryUsage: {
+    defaultMessage: 'Memory usage',
+    description: 'Memory usage',
+    id: 'ocpPodCostsMemoryUsage',
+  },
+  ocpPodCostsCost: {
+    defaultMessage: 'Cost',
+    description: 'Cost',
+    id: 'ocpPodCostsCost',
+  },
+  ocpPodCostsNoData: {
+    defaultMessage: 'No pod cost data available',
+    description: 'No pod cost data available',
+    id: 'ocpPodCostsNoData',
+  },
   ocpMemoryUsageAndRequests: {
     defaultMessage: 'Memory usage and requests',
     description: 'Memory usage and requests',

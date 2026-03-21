@@ -14,6 +14,7 @@ const GcpBreakdown = lazy(() => import(/* webpackChunkName: "gcpBreakdown" */ 'r
 const GcpDetails = lazy(() => import(/* webpackChunkName: "gcpDetails" */ 'routes/details/gcpDetails'));
 const OcpBreakdown = lazy(() => import(/* webpackChunkName: "ocpBreakdown" */ 'routes/details/ocpBreakdown'));
 const OcpDetails = lazy(() => import(/* webpackChunkName: "ocpDetails" */ 'routes/details/ocpDetails'));
+const OcpPodCosts = lazy(() => import(/* webpackChunkName: "ocpPodCosts" */ 'routes/details/ocpPodCosts'));
 const OptimizationsBreakdown = lazy(
   () => import(/* webpackChunkName: "recommendations" */ 'routes/optimizations/optimizationsBreakdown')
 );
@@ -68,6 +69,10 @@ export const routes = {
   ocpDetails: {
     element: userAccess(OcpDetails),
     path: '/ocp',
+  },
+  ocpPodCosts: {
+    element: userAccess(OcpPodCosts),
+    path: '/ocp/pod-costs',
   },
   optimizationsBreakdown: {
     element: userAccess(OptimizationsBreakdown),

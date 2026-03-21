@@ -12,6 +12,8 @@ import React from 'react';
 import type { WrappedComponentProps } from 'react-intl';
 import { injectIntl } from 'react-intl';
 import { connect } from 'react-redux';
+import { Link } from 'react-router-dom';
+import { routes } from 'routes';
 import { CostDistribution } from 'routes/components/costDistribution';
 import { Currency } from 'routes/components/currency';
 import { DateRange } from 'routes/components/dateRange';
@@ -26,9 +28,9 @@ import type { FetchStatus } from 'store/common';
 import { createMapStateToProps } from 'store/common';
 import { FeatureToggleSelectors } from 'store/featureToggle';
 import { providersQuery, providersSelectors } from 'store/providers';
-import { getSinceDateRangeString } from 'utils/dates';
-import type { RouterComponentProps } from 'utils/router';
 import { withRouter } from 'utils/router';
+import { formatPath } from 'utils/paths';
+import { getSinceDateRangeString } from 'utils/dates';
 
 import { styles } from './detailsHeader.styles';
 
@@ -173,6 +175,11 @@ class DetailsHeaderBase extends React.Component<DetailsHeaderProps, DetailsHeade
                   isPreviousMonthData={isPreviousMonthData}
                   onSelect={this.handleOnDateRangeSelect}
                 />
+              </FlexItem>
+              <FlexItem style={{ marginLeft: '1rem', alignSelf: 'center' }}>
+                <Link to={formatPath(routes.ocpPodCosts.path)}>
+                  {intl.formatMessage(messages.ocpPodCostsTitle)}
+                </Link>
               </FlexItem>
             </Flex>
           </FlexItem>
