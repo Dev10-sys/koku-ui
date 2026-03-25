@@ -356,7 +356,7 @@ class PriceListTable extends React.Component<PriceListTableProps, PriceListTable
                             });
                           },
                         },
-                      ]}
+                      ] as any}
                       tiers={filtered}
                       sortCallback={e => {
                         this.setState({

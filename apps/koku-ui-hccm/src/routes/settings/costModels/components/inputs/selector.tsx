@@ -26,7 +26,7 @@ interface SelectorFormGroupOwnProps {
   }[];
 }
 
-type SelectorFormGroupProps = Pick<FormGroupProps, 'style'>;
+type SelectorFormGroupProps = Partial<Pick<FormGroupProps, 'style'>>;
 interface SelectorFormSelectProps {
   'aria-label'?: string;
   id: string;

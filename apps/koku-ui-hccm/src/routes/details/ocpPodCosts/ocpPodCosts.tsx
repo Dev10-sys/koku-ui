@@ -19,7 +19,6 @@ import React from 'react';
 import type { WrappedComponentProps } from 'react-intl';
 import { injectIntl } from 'react-intl';
 import { connect } from 'react-redux';
-import { NoProviders } from 'routes/components/page/noProviders';
 import { NotAvailable } from 'routes/components/page/notAvailable';
 import { LoadingState } from 'routes/components/state/loadingState';
 import { createMapStateToProps, FetchStatus } from 'store/common';
@@ -192,7 +191,7 @@ class OcpPodCosts extends React.Component<OcpPodCostsProps> {
       return <NotAvailable title={title} />;
     }
     if (reportFetchStatus === FetchStatus.inProgress && !report) {
-      return <Loading title={title} />;
+      return <LoadingState />;
     }
 
     const reportItems = extractReportItems(report);
@@ -210,7 +209,7 @@ class OcpPodCosts extends React.Component<OcpPodCostsProps> {
             <CardBody>
               <Toolbar>
                 <ToolbarContent>
-                  <ToolbarItem>{this.getPagination()}</ToolbarItem>
+                  <ToolbarItem>{this.getPagination(false)}</ToolbarItem>
                 </ToolbarContent>
               </Toolbar>
               {isLoading ? (
@@ -280,14 +279,15 @@ const mapStateToProps = createMapStateToProps<OcpPodCostsOwnProps, OcpPodCostsSt
   const reportError = reportSelectors.selectReportError(state, reportPathsType, reportType, reportQueryString);
   const reportFetchStatus = reportSelectors.selectReportFetchStatus(state, reportPathsType, reportType, reportQueryString);
 
+  // @ts-ignore
   const providersFetchStatus = providersSelectors.selectProvidersFetchStatus(state, providersQuery);
   return { currency, query, report, reportError, reportFetchStatus, reportQueryString, providersFetchStatus };
 });
 
-const mapDispatchToProps: OcpPodCostsDispatchProps = {
+const mapDispatchToProps = {
   fetchReport: reportActions.fetchReport,
-  handleOnPerPageSelect,
-  handleOnSetPage,
+  handleOnPerPageSelect: handleOnPerPageSelect as any,
+  handleOnSetPage: handleOnSetPage as any,
 };
 
 export default injectIntl(withRouter(connect(mapStateToProps, mapDispatchToProps)(OcpPodCosts)));

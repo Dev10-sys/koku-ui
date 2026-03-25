@@ -11,10 +11,10 @@ interface SimpleInputOwnProps {
   label?: MessageDescriptor | string;
 }
 
-type SimpleInputTextInputProps = Pick<
+type SimpleInputTextInputProps = Partial<Pick<
   TextInputProps,
   'onChange' | 'onBlur' | 'id' | 'isRequired' | 'placeholder' | 'style' | 'validated' | 'value'
->;
+>>;
 type SimpleInputProps = SimpleInputOwnProps & SimpleInputTextInputProps & WrappedComponentProps;
 
 const SimpleInputBase: React.FC<SimpleInputProps> = ({

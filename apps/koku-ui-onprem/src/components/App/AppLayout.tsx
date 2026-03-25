@@ -33,6 +33,10 @@ export const routes = [
     title: 'OpenShift',
   },
   {
+    path: '/openshift/cost-management/ocp/pod-costs',
+    title: 'Pod Costs',
+  },
+  {
     path: '/openshift/cost-management/aws',
     title: 'Amazon Web Services',
   },

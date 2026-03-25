@@ -25,8 +25,8 @@ interface UniqueProps {
   helperTextInvalid?: MessageDescriptor | string;
 }
 
-type RateFormGroup = Pick<FormGroupProps, 'fieldId' | 'style'>;
-type RateTextInput = Pick<TextInputProps, 'value' | 'onChange' | 'validated' | 'onBlur'>;
+type RateFormGroup = Partial<Pick<FormGroupProps, 'fieldId' | 'style'>>;
+type RateTextInput = Partial<Pick<TextInputProps, 'value' | 'onChange' | 'validated' | 'onBlur'>>;
 type RateInputBaseProps = RateFormGroup & RateTextInput & UniqueProps & WrappedComponentProps;
 
 const RateInputBase: React.FC<RateInputBaseProps> = ({

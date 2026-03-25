@@ -28,7 +28,7 @@ import type { FetchStatus } from 'store/common';
 import { createMapStateToProps } from 'store/common';
 import { FeatureToggleSelectors } from 'store/featureToggle';
 import { providersQuery, providersSelectors } from 'store/providers';
-import { withRouter } from 'utils/router';
+import { withRouter, RouterComponentProps } from 'utils/router';
 import { formatPath } from 'utils/paths';
 import { getSinceDateRangeString } from 'utils/dates';
 

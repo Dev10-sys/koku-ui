@@ -10,15 +10,18 @@ interface OcpGroupBys {
   cluster?: OcpGroupByValue;
   node?: OcpGroupByValue;
   project?: OcpGroupByValue;
+  pod?: OcpGroupByValue;
 }
 
 interface OcpOrderBys {
   cluster?: string;
   cost?: string;
+  cost_total?: string;
   gpu_count?: string;
   model?: string; // GPU model
   node?: string;
   persistentvolumeclaim?: string;
+  pod?: string;
   project?: string;
   request?: string;
   usage?: string;

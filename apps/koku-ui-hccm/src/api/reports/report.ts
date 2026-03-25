@@ -178,6 +178,7 @@ export const enum ReportType {
   storage = 'storage',
   volume = 'volume',
   virtualization = 'virtualization',
+  podCosts = 'pod-costs',
 }
 
 export const enum ReportPathsType {

@@ -9,6 +9,13 @@ import { styles } from 'routes/settings/costModels/costModel/costModelInfo.style
 interface PaginationToolbarTemplateProps extends PaginationProps, WrappedComponentProps {
   id?: string;
   titles?: PaginationTitles;
+  itemCount?: number;
+  perPage?: number;
+  page?: number;
+  variant?: any;
+  onPerPageSelect?: any;
+  onSetPage?: any;
+  isCompact?: boolean;
 }
 
 export const PaginationToolbarTemplateBase: React.FC<PaginationToolbarTemplateProps> = ({

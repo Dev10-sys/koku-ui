@@ -1,4 +1,4 @@
-import type { ToolbarLabelGroup } from '@patternfly/react-core';
+// import type { ToolbarLabelGroup } from '@patternfly/react-core';
 import type { Query } from 'api/queries/query';
 import { intl } from 'components/i18n';
 import messages from 'locales/messages';
@@ -20,12 +20,14 @@ export interface Filters {
   [key: string]: Filter[] | { [key: string]: Filter[] };
 }
 
-export interface ToolbarChipGroupExt extends ToolbarLabelGroup {
+export interface ToolbarChipGroupExt {
   ariaLabelKey?: string;
+  name?: string;
   placeholderKey?: string;
   resourceKey?: string;
   selectClassName?: string; // A selector from routes/components/dataToolbar/dataToolbar.scss
-  selectOptions?: ToolbarLabelGroup[];
+  selectOptions?: ToolbarChipGroupExt[];
+  key?: string;
 }
 
 export const defaultFilters = {
@@ -106,7 +108,7 @@ export const getChips = (filters: Filter[]): string[] => {
   return chips;
 };
 
-export const getDefaultCategory = (categoryOptions: ToolbarLabelGroup[], groupBy: string, query: Query) => {
+export const getDefaultCategory = (categoryOptions: ToolbarChipGroupExt[], groupBy: string, query: Query) => {
   if (!categoryOptions) {
     return 'name';
   }
