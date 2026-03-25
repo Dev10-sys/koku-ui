@@ -53,7 +53,7 @@ const config: Configuration & {
   devtool: 'eval-source-map',
   devServer: {
     host: 'localhost',
-    port: 9000,
+    port: 9001,
     historyApiFallback: true,
     open: NODE_ENV !== 'production',
     static: [
